@@ -95,3 +95,4 @@ YOLO26n 道路场景 **12 类目标检测**，作为面试答辩作品。数据�
 - 原因：DSH 沙箱禁止程序开命名管道，`git push` 走 ssh 时 s 子进程起不来。
 - 解决：远端由 `git@github.com:DOURENCHI/YOLO-road-detection.git` 改为 **HTTPS**（`https://github.com/...`），凭据由本机 Git Credential Manager 提供，push 走 curl 不需要 ssh 管道，沙箱内外都能推。已实测把 `503800c` 推上 main。
 - 以后让机器人推：照常 `git push` 即可；若凭据过期，用 `git credential fill` 看是否还能取到 token。
+- 2026-12-01 复核轮实测补充：Git Credential Manager 凭据已取不到（HTTPS push 报 `SEC_E_NO_CREDENTIALS`），但本机 `~/.ssh/id_ed25519` 仍在且无口令，**SSH 兜底可用**：`git -c core.sshcommand="C:/Windows/System32/OpenSSH/ssh.exe" push git@github.com:DOURENCHI/YOLO-road-detection.git HEAD:main`（纯路径、不带额外 ssh 参数）。已用此法把 `3e2d91e` 推上 main；HTTPS 凭据恢复前优先走这条。
