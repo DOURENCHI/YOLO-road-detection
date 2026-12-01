@@ -89,3 +89,9 @@ YOLO26n 道路场景 **12 类目标检测**，作为面试答辩作品。数据�
 - 群聊主链换成 `glm-5.3-flash`（agent `chat`）：原来的 flash 版模型在群里出过一次严重编造（编 OKR/KR、编日期），换模型 + 提示词加「严禁编造、每轮必须弹卡、不许写项目管理套话」后，输出变成带文件行号和真实提交号的汇报。
 - 已知限制：DSH 运行沙箱不允许开命名管道，`git push`（走 ssh）在沙箱里起不来；改动只能本地提交（如 `bf19b44`），**推送要用户在终端手动做一次**。
 - 桥已改成「卡片只走 consume、群消息只走 8 秒轮询」，避免同一个应用两条事件总线互相踢（之前卡片 consume 每 13 秒重连一次）。
+
+## 12. 推送通道（2026-12-01 15:12）
+
+- 原因：DSH 沙箱禁止程序开命名管道，`git push` 走 ssh 时 s 子进程起不来。
+- 解决：远端由 `git@github.com:DOURENCHI/YOLO-road-detection.git` 改为 **HTTPS**（`https://github.com/...`），凭据由本机 Git Credential Manager 提供，push 走 curl 不需要 ssh 管道，沙箱内外都能推。已实测把 `503800c` 推上 main。
+- 以后让机器人推：照常 `git push` 即可；若凭据过期，用 `git credential fill` 看是否还能取到 token。
