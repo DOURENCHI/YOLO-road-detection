@@ -70,6 +70,8 @@ YOLO26n 道路场景 **12 类目标检测**，作为面试答辩作品。数据�
 
 - 2026-12-01 用户点卡同意（卡 54）：`README.md` 第 69 行「12 份」→ **16**（已随文档复核提交 `3e2d91e` 落 main）；`.gitignore` 里 `assets/videos/dashcam_cc0_720p.ogv` 的重复规则去重为一条（保留一条、注释合并），本地提交，**未推送**（origin/main 仍停在 `4049203`，按卡 54「暂不推」）。
 
+- 2026-12-01 用户点卡同意（卡 61→66）：打 **B 档轻量交付包**（保 OpenCV 预处理、去掉视频模式）并顺手用当前 build exe 重打 CPU 包；批准前只读盘点，批准后实现。
+
 ## 9. 下一步
 
 1. 确认 Pages 部署完成，`manual.html#p7` 可达。→ 2026-12-01 实测：线上返回 200，部署（#p7）与 ROS2（#p8）两章都在，此条完成。
@@ -77,6 +79,16 @@ YOLO26n 道路场景 **12 类目标检测**，作为面试答辩作品。数据�
 3. 检查 `docs/` 四份文档（architecture / workflow / code_notes / debug_log）是否补齐；`PROJECT_MEMORY.md` 决定提交还是忽略。→ 2026-12-01 实测四份文件都在（8–14 KB）；`PROJECT_MEMORY.md` 仍未提交，待用户定。→ 2026-12-01（WB·p29fe3f）：PROJECT_MEMORY.md 已对齐仓库现状——删去 `docs/RESUME_PROJECT.md` 的引用（§1/§11，该文件全仓已不存在，过时表述问题随之了结）、实测 JSON 数 12→16（按目录实数）；同步改了 `architecture.md` 同一处。根 `README.md` 第 69 行仍写「12 份」，不在文档侧权限内，待代码侧修正。→ **2026-12-01 用户点卡：不入库**，已写进公开 `.gitignore`（个人资料段，同 `RESUME_PROJECT.md` 先例），文件留本地。
 4. 手册日期：**全部完成**。`site/manual.html` 两处（头部/落款）→ 2026-12-01，提交 `bf19b44` 已推送（`3506b97..bf19b44`）；2026-12-01 14:52 前后线上实测：手册头部已显示 📅 2026-12-01（Pages 构建完成），落款同源同版。推送方法见 §6 沙箱推送条。
 5. WB 移交的代码侧待办（2026-12-01）：`README.md` 第 69 行「12 份实测 JSON」→ 目录实数 **16**（已核实），待改；`docs/architecture.md` 有 WB 未提交的工作区改动（文档侧已说明内容），按流程走 `review.p29fe3f.doc` 复核后再定提交。另：`.gitignore` 里 `assets/videos/dashcam_cc0_720p.ogv` 规则重复出现两行（887f23c 引入，功能幂等无害），要不要去重待用户定。→ 2026-12-01（WB 接卡 51「继续」派单）：复核回执 `review.p29fe3f.doc` 已发、弹卡待用户点；本轮核实 `docs/deployment/` JSON 实数仍为 **16**、两文档改数无误；`.gitignore` 已含 `docs/PROJECT_MEMORY.md`（第 62 行，卡 48 决定已落地），dashcam 重复行仍在（第 91/94 行）。→ 2026-12-01（DSH 复核 `review.p29fe3f.doc`）：**复核通过**——JSON 实数 16（16 个 .json + 两份分包清单）属实，`architecture.md` §5 改数与之一致；`README.md` 第 69 行已改 16 并随本卡提交入库；`PROJECT_MEMORY.md` 两处表述已按实纠正（RESUME_PROJECT.md 由 `634a1ed` 移出仓库、本地副本被 .gitignore 忽略且 §0 已无「未做部署」；README 已改）。`site/manual.html` 同一处仍写「12 份」，属对外发布页，改动待用户定。→ 2026-12-01 用户点卡同意改线上说明书：`site/manual.html` 同步 12→16，提交 `0c7da79` 已推送；Pages 工作流第 11 次运行成功，线上说明书实测该行已是「16 份实测 JSON」、全文无「12 份实测 JSON」。
+
+6. 轻量交付包（卡 61 选「打轻量交付包」→ 卡 66 用户选 **B：图像版＋顺手重打 CPU 包**；2026-12-01 DSH 已实现并冒烟，**待代码复核、未提交**）：
+   - 到期复查 `yolo-main-e8390eb-check` 已核过：e8390eb 是 main 祖先、当时工作区干净、SSH 直读远端 main=`d4f0ddd` 与本地一致、.gitignore dashcam 规则仅 1 条（第 91 行）。HTTPS fetch 仍 `SEC_E_NO_CREDENTIALS`（§12 已知），核实走 SSH 兜底。
+   - **纠正上轮盘点两处错**（当时 BFS 范围只限 dist 已有文件，看不到全索引闭包，数字偏小）：①「现包约 93 MB 是死 DLL」不成立——全功能版真实闭包就是 212.9 MB 量级（141 DLL）；重打 dist 修的只是「包内 exe 落后 build」这一件事。②「轻包 83.5 MB」偏低，实打 88.2 MB。§7.5 的「≈40 MB」只有 stb 方案（≈28 MB，未采用，预处理 6.26 退 2.61 ms 的代价）才能到。
+   - 沙箱坑（已修）：`collect_deps.py` 依赖的 msys2 objdump 在 DSH 沙箱起不来（signal pipe，同 git push 坑），且旧实现失败**静默返回 []**（`--check` 曾显示「应有 3 个文件」即此坑）。已改为纯 Python PE 导入表解析（`pe_imports`），失败集中报出、`--check` 直接判败，不再无声。
+   - 代码改动（待复核）：`cpp/collect_deps.py`（纯 Python 解析 + `--light`：exe 取 build_light、附带 best.onnx、体检加 extra/解析失败检查）；`cpp/CMakeLists.txt`（新增 `YOLO_WITH_VIDEO` 开关，OFF 时 find_package 去掉 videoio、不拷其 DLL）；`cpp/src/main.cpp`（视频段由 `YOLO_HAVE_OPENCV` 改 `YOLO_HAVE_VIDEO` 守卫，`--video` 在轻包版给明确中文报错）。
+   - 产物与实测：`cpp/build_light/`（YOLO_WITH_VIDEO=OFF，exe 436,444 B）；`cpp/dist/` 重打 143 文件 / 212.9 MB（exe 已换成当前 build 版，sha 一致）；`cpp/dist_light/` **48 文件 / 88.2 MB**（45 DLL 78.7 MB + best.onnx 9.4 MB + MANIFEST，**无任何 av*/gst*/videoio**）。全功能 exe 重编后字节数与改前一致（457,377 B）——开关默认 ON 零行为变化。
+   - 验证：`--check` 两包全过（应/实一致、exe sha 一致、无缺无多、导入表解析零失败）；干净 PATH 同一张测试图冒烟——两包检出与改前基线**逐框一致**（7 框，坐标/分数完全相同），CPU 回落延迟 15.9–18.1 ms 同波动带；轻包 `--video` 干净报错退出（exit 2），不是 0xC0000135 崩。
+   - 待办：提交入库时需给 `cpp/build_light/`、`cpp/dist_light/` 补 .gitignore 规则（`cpp/dist/` 已有规则）。PROJECT_MEMORY §7.5/§9 状态已同步。
+   - 2026-12-01（WB·p29fe3f 定时复查轮）：仓库文档同步轻包事实——`docs/deployment/README.md` §8.11 增补 `cpp/dist_light/` 48 文件/88.2 MB 一行与日期补记，「轻包约 40 MB」更正为实测 88.2 MB（stb ≈28 MB 方案未采用）；`docs/PROJECT_MEMORY.md` §7.5/§9 上轮已同步，本轮复核无误；`docs/deployment/delivery_report.json` 的「约 40 MB」属当日实测留痕未改。文档改动未提交，走 `review.p29fe3f.doc` 待复核。触发为本机 timer.due，但本轮 context 的 timers 为空、about 不可读（沙箱拒读 `C:\Users\DOUDOU\.agent-autoloop\worker\runs\92-1\context.json`），按「文档同步复查」处理。
 
 ## 10. 群与中台接线（2026-12-01）
 

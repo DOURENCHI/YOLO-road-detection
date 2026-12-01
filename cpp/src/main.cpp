@@ -47,7 +47,10 @@
 #include <opencv2/core.hpp>
 #include <opencv2/imgcodecs.hpp>
 #include <opencv2/imgproc.hpp>
-#include <opencv2/videoio.hpp>   // 视频流（cv::VideoCapture）
+#endif
+#ifdef YOLO_HAVE_VIDEO
+#include <opencv2/videoio.hpp>   // 视频流（cv::VideoCapture）；YOLO_WITH_VIDEO=OFF 时不编入，
+                                 // 分发包就能省掉整套 videoio/FFmpeg/GStreamer DLL
 #endif
 
 // 读进程内存：稳定性测试要报 RSS 增长，判断有没有泄漏
@@ -620,7 +623,7 @@ int main(int argc, char** argv) {
     // 视频模式带真正的解码（VideoCapture），连续跑 N 帧，才能看出
     // 帧率稳不稳、尾部延迟有多差、内存会不会缓慢上涨。
     if (!video_path.empty()) {
-#ifdef YOLO_HAVE_OPENCV
+#ifdef YOLO_HAVE_VIDEO
         cv::VideoCapture cap(video_path);
         if (!cap.isOpened()) {
             std::cerr << "打不开视频：" << video_path
@@ -799,7 +802,8 @@ int main(int argc, char** argv) {
         }
         return 0;
 #else
-        std::cerr << "--video 需要 OpenCV（本次编译未启用），无法读视频\n";
+        std::cerr << "--video 需要视频支持（本次编译 YOLO_WITH_VIDEO=OFF 关掉了视频，"
+                     "或没启用 OpenCV），无法读视频\n";
         return 2;
 #endif
     }

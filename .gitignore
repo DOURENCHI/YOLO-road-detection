@@ -78,6 +78,10 @@ cpp/third_party/ort.zip
 # C++ 分发包（exe + 142 个 DLL，212.9 MB，用 cpp/collect_deps.py 重新生成）
 cpp/dist/
 
+# 轻量图像包的构建目录与分发包（同 build/dist，用 collect_deps.py --light 重新生成）
+cpp/build_light/
+cpp/dist_light/
+
 # 部署脚本的中间产物（报告才是需要留的）
 docs/deployment/_backend_*
 

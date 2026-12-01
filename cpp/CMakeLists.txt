@@ -73,13 +73,25 @@ message(STATUS "ORT runtime : ${ORT_DLL}")
 #   MinGW 链接 MSVC 构建的 OpenCV 会在运行期崩溃或行为诡异。
 #   所以要么整个项目用 MSVC（配 vcpkg），要么就用 MSYS2 这份「同一套 GCC 构建」的 OpenCV。
 option(YOLO_WITH_OPENCV "用 OpenCV 做读图/缩放/写图（找不到会自动退回 stb）" ON)
+# 轻包开关：OFF 时 --video 不可用，但分发包能省掉整套 videoio/FFmpeg/GStreamer DLL
+# （实测 28 个）。main.cpp 用 YOLO_HAVE_VIDEO 包住视频段，图像模式完全不受影响。
+option(YOLO_WITH_VIDEO "编译进视频模式（cv::VideoCapture，需要 videoio 组件）" ON)
 if(YOLO_WITH_OPENCV)
   # MSYS2 的 UCRT64 前缀；用别的工具链时可用 -DOpenCV_DIR=... 覆盖
   list(APPEND CMAKE_PREFIX_PATH "D:/msys64/ucrt64")
-  # videoio：读视频（cv::VideoCapture）。依赖 FFmpeg 后端，会多带一批 av*.dll
-  find_package(OpenCV QUIET COMPONENTS core imgproc imgcodecs videoio)
+  # videoio：读视频（cv::VideoCapture）。依赖 FFmpeg 后端，会多带一批 av*.dll。
+  # YOLO_WITH_VIDEO=OFF 时不找 videoio 组件：exe 导入表里就不会出现它，
+  # 打包闭包实测从 63 DLL / 119.8 MB 缩到 35 DLL / 73.7 MB。
+  set(YOLO_OCV_COMPONENTS core imgproc imgcodecs)
+  if(YOLO_WITH_VIDEO)
+    list(APPEND YOLO_OCV_COMPONENTS videoio)
+  endif()
+  find_package(OpenCV QUIET COMPONENTS ${YOLO_OCV_COMPONENTS})
   if(OpenCV_FOUND)
     target_compile_definitions(yolo_cpp PRIVATE YOLO_HAVE_OPENCV)
+    if(YOLO_WITH_VIDEO)
+      target_compile_definitions(yolo_cpp PRIVATE YOLO_HAVE_VIDEO)
+    endif()
     target_include_directories(yolo_cpp PRIVATE ${OpenCV_INCLUDE_DIRS})
     target_link_libraries(yolo_cpp PRIVATE ${OpenCV_LIBS})
     message(STATUS "OpenCV      : ${OpenCV_VERSION}  已启用（--backend stb 可切回手写实现）")
@@ -93,8 +105,12 @@ if(YOLO_WITH_OPENCV)
       file(GLOB OCV_RUNTIME_DLLS
         "${OpenCV_INSTALL_PATH}/bin/libopencv_core-*.dll"
         "${OpenCV_INSTALL_PATH}/bin/libopencv_imgproc-*.dll"
-        "${OpenCV_INSTALL_PATH}/bin/libopencv_imgcodecs-*.dll"
-        "${OpenCV_INSTALL_PATH}/bin/libopencv_videoio-*.dll")
+        "${OpenCV_INSTALL_PATH}/bin/libopencv_imgcodecs-*.dll")
+      if(YOLO_WITH_VIDEO)
+        file(GLOB OCV_VIDEOIO_DLLS
+          "${OpenCV_INSTALL_PATH}/bin/libopencv_videoio-*.dll")
+        list(APPEND OCV_RUNTIME_DLLS ${OCV_VIDEOIO_DLLS})
+      endif()
       foreach(dll ${OCV_RUNTIME_DLLS})
         get_filename_component(dll_name "${dll}" NAME)
         add_custom_command(TARGET yolo_cpp POST_BUILD
