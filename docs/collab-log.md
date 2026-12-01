@@ -53,6 +53,7 @@ YOLO26n 道路场景 **12 类目标检测**，作为面试答辩作品。数据�
 - `_site_build_bak/` 已用 `.git/info/exclude` 排除，别提交；公开 `.gitignore` 保持中性；不删 `.workbuddy` 文件夹。
 - 群消息中文乱码（2026-12-01 修正）：乱码只见过一次，事件来源是 `grp-test2`（疑似测试发射/旧桥实例），「项目现在什么情况」→ 8 个问号；**真实群桥通道 `feishu:om_*` 中文完好**（同日 14:47 群消息实测，桥日志原文也是完好 UTF-8）。若再收到「?」消息，先读 `.agent-autoloop\bridge\im.message.receive_v1.log` 与 `raw.log` 还原原文再答；乱码卡（卡 36）已按此证据关闭。
 - 沙箱里 git 推送（2026-12-01 实测）：运行沙箱禁止命名管道，Git 自带 `usr\bin\ssh.exe`/`sh.exe` 起不来（fatal: couldn't create signal pipe）；PATH 提前解析无效。**可行解**：`git -c core.sshcommand="C:/Windows/System32/OpenSSH/ssh.exe" push`——纯路径会被 git 直接调起（密钥在 `~/.ssh/id_ed25519`，无口令）；给 sshCommand 带参数（如 `-o BatchMode=yes`）反而会被 sh 包装层卡死。
+- 共享工作区的分支会被 WB 切走（2026-12-01 卡 72 实测）：WB 在 `agent/wb-*` 分支上改文档，工作区 HEAD 会停在它的分支；DSH **commit 前必须 `git symbolic-ref --short HEAD` 确认在 main**，否则提交落错分支。本次 `556f5d3` 落在 wb 分支上（其父恰好是 main），用 `git branch -f main 556f5d3` 前移修正——纯 fast-forward、不改史、不动 WB 的工作区与未提交改动。若父提交不是 main 头，就 cherry-pick 回 main 再把 wb 分支指回去。
 
 ## 7. 双执行器分工（本项目）
 
@@ -71,6 +72,8 @@ YOLO26n 道路场景 **12 类目标检测**，作为面试答辩作品。数据�
 - 2026-12-01 用户点卡同意（卡 54）：`README.md` 第 69 行「12 份」→ **16**（已随文档复核提交 `3e2d91e` 落 main）；`.gitignore` 里 `assets/videos/dashcam_cc0_720p.ogv` 的重复规则去重为一条（保留一条、注释合并），本地提交，**未推送**（origin/main 仍停在 `4049203`，按卡 54「暂不推」）。
 
 - 2026-12-01 用户点卡同意（卡 61→66）：打 **B 档轻量交付包**（保 OpenCV 预处理、去掉视频模式）并顺手用当前 build exe 重打 CPU 包；批准前只读盘点，批准后实现。
+- 2026-12-01 用户点卡同意（卡 72）：轻包代码**提交入库、暂不推送**。已提交 `556f5d3`（collect_deps.py / CMakeLists.txt / main.cpp / .gitignore 补两条规则 / collab-log），origin/main 仍在 `d4f0ddd`，推送等用户发话（§12 SSH 兜底可用）。提交时发现工作区被 WB 切到 `agent/wb-20261201-091457` 分支，main 已用 fast-forward 前移修正（见 §6 新坑条）；WB 的 `docs/deployment/README.md` 未提交改动（按轻包实测数更新交付表）留在工作区，归文档侧流程，未动。
+- 2026-12-01 用户点卡同意（卡 82）：**推送到远端**。已按 §12 SSH 兜底推 `main:main`（工作区不在 main 上，不写 HEAD），实测远端 main `d4f0ddd..556f5d3`；推后 ls-remote 核实远端 main = `556f5d3`，与本地一致。本次提交不含 site/，Pages 不会触发新构建。
 
 ## 9. 下一步
 
@@ -80,15 +83,17 @@ YOLO26n 道路场景 **12 类目标检测**，作为面试答辩作品。数据�
 4. 手册日期：**全部完成**。`site/manual.html` 两处（头部/落款）→ 2026-12-01，提交 `bf19b44` 已推送（`3506b97..bf19b44`）；2026-12-01 14:52 前后线上实测：手册头部已显示 📅 2026-12-01（Pages 构建完成），落款同源同版。推送方法见 §6 沙箱推送条。
 5. WB 移交的代码侧待办（2026-12-01）：`README.md` 第 69 行「12 份实测 JSON」→ 目录实数 **16**（已核实），待改；`docs/architecture.md` 有 WB 未提交的工作区改动（文档侧已说明内容），按流程走 `review.p29fe3f.doc` 复核后再定提交。另：`.gitignore` 里 `assets/videos/dashcam_cc0_720p.ogv` 规则重复出现两行（887f23c 引入，功能幂等无害），要不要去重待用户定。→ 2026-12-01（WB 接卡 51「继续」派单）：复核回执 `review.p29fe3f.doc` 已发、弹卡待用户点；本轮核实 `docs/deployment/` JSON 实数仍为 **16**、两文档改数无误；`.gitignore` 已含 `docs/PROJECT_MEMORY.md`（第 62 行，卡 48 决定已落地），dashcam 重复行仍在（第 91/94 行）。→ 2026-12-01（DSH 复核 `review.p29fe3f.doc`）：**复核通过**——JSON 实数 16（16 个 .json + 两份分包清单）属实，`architecture.md` §5 改数与之一致；`README.md` 第 69 行已改 16 并随本卡提交入库；`PROJECT_MEMORY.md` 两处表述已按实纠正（RESUME_PROJECT.md 由 `634a1ed` 移出仓库、本地副本被 .gitignore 忽略且 §0 已无「未做部署」；README 已改）。`site/manual.html` 同一处仍写「12 份」，属对外发布页，改动待用户定。→ 2026-12-01 用户点卡同意改线上说明书：`site/manual.html` 同步 12→16，提交 `0c7da79` 已推送；Pages 工作流第 11 次运行成功，线上说明书实测该行已是「16 份实测 JSON」、全文无「12 份实测 JSON」。
 
-6. 轻量交付包（卡 61 选「打轻量交付包」→ 卡 66 用户选 **B：图像版＋顺手重打 CPU 包**；2026-12-01 DSH 已实现并冒烟，**待代码复核、未提交**）：
+6. 轻量交付包（卡 61 选「打轻量交付包」→ 卡 66 用户选 **B：图像版＋顺手重打 CPU 包**；2026-12-01 DSH 已实现并冒烟；代码复核**通过**（verdict-p29fe3f）、已提交 `556f5d3`）：
    - 到期复查 `yolo-main-e8390eb-check` 已核过：e8390eb 是 main 祖先、当时工作区干净、SSH 直读远端 main=`d4f0ddd` 与本地一致、.gitignore dashcam 规则仅 1 条（第 91 行）。HTTPS fetch 仍 `SEC_E_NO_CREDENTIALS`（§12 已知），核实走 SSH 兜底。
    - **纠正上轮盘点两处错**（当时 BFS 范围只限 dist 已有文件，看不到全索引闭包，数字偏小）：①「现包约 93 MB 是死 DLL」不成立——全功能版真实闭包就是 212.9 MB 量级（141 DLL）；重打 dist 修的只是「包内 exe 落后 build」这一件事。②「轻包 83.5 MB」偏低，实打 88.2 MB。§7.5 的「≈40 MB」只有 stb 方案（≈28 MB，未采用，预处理 6.26 退 2.61 ms 的代价）才能到。
    - 沙箱坑（已修）：`collect_deps.py` 依赖的 msys2 objdump 在 DSH 沙箱起不来（signal pipe，同 git push 坑），且旧实现失败**静默返回 []**（`--check` 曾显示「应有 3 个文件」即此坑）。已改为纯 Python PE 导入表解析（`pe_imports`），失败集中报出、`--check` 直接判败，不再无声。
-   - 代码改动（待复核）：`cpp/collect_deps.py`（纯 Python 解析 + `--light`：exe 取 build_light、附带 best.onnx、体检加 extra/解析失败检查）；`cpp/CMakeLists.txt`（新增 `YOLO_WITH_VIDEO` 开关，OFF 时 find_package 去掉 videoio、不拷其 DLL）；`cpp/src/main.cpp`（视频段由 `YOLO_HAVE_OPENCV` 改 `YOLO_HAVE_VIDEO` 守卫，`--video` 在轻包版给明确中文报错）。
+   - 代码改动（已复核通过，见下方收尾条）：`cpp/collect_deps.py`（纯 Python 解析 + `--light`：exe 取 build_light、附带 best.onnx、体检加 extra/解析失败检查）；`cpp/CMakeLists.txt`（新增 `YOLO_WITH_VIDEO` 开关，OFF 时 find_package 去掉 videoio、不拷其 DLL）；`cpp/src/main.cpp`（视频段由 `YOLO_HAVE_OPENCV` 改 `YOLO_HAVE_VIDEO` 守卫，`--video` 在轻包版给明确中文报错）。
    - 产物与实测：`cpp/build_light/`（YOLO_WITH_VIDEO=OFF，exe 436,444 B）；`cpp/dist/` 重打 143 文件 / 212.9 MB（exe 已换成当前 build 版，sha 一致）；`cpp/dist_light/` **48 文件 / 88.2 MB**（45 DLL 78.7 MB + best.onnx 9.4 MB + MANIFEST，**无任何 av*/gst*/videoio**）。全功能 exe 重编后字节数与改前一致（457,377 B）——开关默认 ON 零行为变化。
    - 验证：`--check` 两包全过（应/实一致、exe sha 一致、无缺无多、导入表解析零失败）；干净 PATH 同一张测试图冒烟——两包检出与改前基线**逐框一致**（7 框，坐标/分数完全相同），CPU 回落延迟 15.9–18.1 ms 同波动带；轻包 `--video` 干净报错退出（exit 2），不是 0xC0000135 崩。
    - 待办：提交入库时需给 `cpp/build_light/`、`cpp/dist_light/` 补 .gitignore 规则（`cpp/dist/` 已有规则）。PROJECT_MEMORY §7.5/§9 状态已同步。
    - 2026-12-01（WB·p29fe3f 定时复查轮）：仓库文档同步轻包事实——`docs/deployment/README.md` §8.11 增补 `cpp/dist_light/` 48 文件/88.2 MB 一行与日期补记，「轻包约 40 MB」更正为实测 88.2 MB（stb ≈28 MB 方案未采用）；`docs/PROJECT_MEMORY.md` §7.5/§9 上轮已同步，本轮复核无误；`docs/deployment/delivery_report.json` 的「约 40 MB」属当日实测留痕未改。文档改动未提交，走 `review.p29fe3f.doc` 待复核。触发为本机 timer.due，但本轮 context 的 timers 为空、about 不可读（沙箱拒读 `C:\Users\DOUDOU\.agent-autoloop\worker\runs\92-1\context.json`），按「文档同步复查」处理。
+   - 2026-12-01（WB·p29fe3f 复核通过后收尾轮，触发：本机 card.answered；本轮 context 的 answers 为空，回答原文未随轮下发）：DSH 代码复核**通过**（verdict-p29fe3f-1796116698：pe_imports 结构偏移按 PE 规范逐项核对无误、所有失败路径进 PARSE_FAILURES 并以退出码 1 收尾、main.cpp videoio 使用全在 YOLO_HAVE_VIDEO 守卫内、YOLO_WITH_VIDEO 默认 ON 无回归；DSH 本机 `--check --light` 47/47 文件、exe sha 一致、零解析失败；两条非阻塞小瑕疵：4MB 首读边界理论截断实际不会发生、MANIFEST 汇总行未计附带模型纯展示），轻包代码已随 commit `556f5d3` 入库（.gitignore 已补 `cpp/build_light/`、`cpp/dist_light/` 规则；dashcam 重复规则去重已在 `e8390eb`）。据 verdict 同步 `docs/PROJECT_MEMORY.md` 两处「待代码复核」→「代码复核通过、已随 556f5d3 入库」（§7.5 交付表、§9 边界）；`docs/deployment/README.md` §8.11 交付表与补记上轮已含 verdict 结论（88.2 MB / 48 文件 / --check 47/47 / 556f5d3），本轮核对无需再改；`delivery_report.json` 的「约 40 MB」仍属当日实测留痕不改。文档改动未提交，走 `review.p29fe3f.doc` 待 DSH 复核。
+   - 2026-12-01（WB·p29fe3f 本轮，触发：卡 82 回答「推送到远端」）：推送已由 DSH 按 §12 SSH 兜底执行并核实（远端 main `d4f0ddd..556f5d3`，见 §8 卡 82 条），文档侧无需跟进——复核 `docs/PROJECT_MEMORY.md`（§7.5/§9 已含 verdict 结论）与 `docs/deployment/README.md`（§8.11 交付表/补记已含 88.2 MB 实测与 556f5d3）均无因推送而过时的表述；第二批文档改动仍未提交，本轮重发 `review.p29fe3f.doc` 继续待 DSH 复核，并设当晚 later 复查复核是否落地。
 
 ## 10. 群与中台接线（2026-12-01）
 
