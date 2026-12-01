@@ -87,10 +87,7 @@ weights/trt_cache/
 # 合成的稳定性测试视频（69 MB，可用 scripts/17_make_test_video.py 重新生成）
 assets/videos/_stability_test.mp4
 
-# 真实测试视频（69.8 MB，CC0，可按 README 里的 URL 重新下载）
-assets/videos/dashcam_cc0_720p.ogv
-
-# 真实测试视频（大文件，可重新从 Wikimedia Commons 下载，见 assets/videos/README.md）
+# 真实测试视频（69.8 MB，CC0，可按 README 里的 URL 或 assets/videos/README.md 重新下载）
 assets/videos/dashcam_cc0_720p.ogv
 assets/videos/road_traffic_cobblestone.webm
 
