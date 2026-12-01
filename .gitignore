@@ -90,3 +90,6 @@ assets/videos/dashcam_cc0_720p.ogv
 # 真实测试视频（大文件，可重新从 Wikimedia Commons 下载，见 assets/videos/README.md）
 assets/videos/dashcam_cc0_720p.ogv
 assets/videos/road_traffic_cobblestone.webm
+
+# 中台每轮的事件副本
+.autoloop/
