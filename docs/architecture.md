@@ -88,7 +88,7 @@ flowchart LR
 | `site/` | GitHub Pages 站点（index / manual / media） | 是（自动发布） |
 | `cpp/` | C++ 推理工程：源码、ABI 探针、依赖收集脚本、分发包 | 源码是；`build/` `dist/` 否 |
 | `ros2/` | ROS2 封装的独立 colcon 工作区（未编译验证） | 是（无构建产物） |
-| `docs/deployment/` | 部署实施记录 + 12 份实测 JSON + 两份分包清单 | 是（审计证据） |
+| `docs/deployment/` | 部署实施记录 + 16 份实测 JSON + 两份分包清单 | 是（审计证据） |
 | `weights/` | `yolo26n.pt` + `best.onnx` + 两个 engine（engine 不入库，绑显卡） | pt/onnx 是；engine 否 |
 
 ## 6. 关键设计决策

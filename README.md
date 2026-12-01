@@ -66,7 +66,7 @@ YOLO_Road_Detection/
 │   ├── workflow.md                   # 端到端流程：输入到输出
 │   ├── code_notes.md                 # 关键函数、参数、数据结构
 │   ├── debug_log.md                  # 问题、原因、解法、验证结果
-│   ├── deployment/                   # 部署阶段：实施记录 + 12 份实测 JSON + 两份分包清单
+│   ├── deployment/                   # 部署阶段：实施记录 + 16 份实测 JSON + 两份分包清单
 │   ├── label_conversion_report.txt   # 04 号脚本生成的转换报告（审计日志）
 │   ├── inference_benchmark.json      # 性能测试原始统计量 + 完整测量条件
 │   ├── data_leakage_report.json      # 数据泄漏检查的完整结果

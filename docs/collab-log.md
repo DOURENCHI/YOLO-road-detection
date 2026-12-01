@@ -74,7 +74,7 @@ YOLO26n 道路场景 **12 类目标检测**，作为面试答辩作品。数据�
 2. 用户给真实道路视频 → 补 `assets/videos/` 做跟踪；否则维持「未接真实相机」边界。
 3. 检查 `docs/` 四份文档（architecture / workflow / code_notes / debug_log）是否补齐；`PROJECT_MEMORY.md` 决定提交还是忽略。→ 2026-12-01 实测四份文件都在（8–14 KB）；`PROJECT_MEMORY.md` 仍未提交，待用户定。→ 2026-12-01（WB·p29fe3f）：PROJECT_MEMORY.md 已对齐仓库现状——删去 `docs/RESUME_PROJECT.md` 的引用（§1/§11，该文件全仓已不存在，过时表述问题随之了结）、实测 JSON 数 12→16（按目录实数）；同步改了 `architecture.md` 同一处。根 `README.md` 第 69 行仍写「12 份」，不在文档侧权限内，待代码侧修正。→ **2026-12-01 用户点卡：不入库**，已写进公开 `.gitignore`（个人资料段，同 `RESUME_PROJECT.md` 先例），文件留本地。
 4. 手册日期：**全部完成**。`site/manual.html` 两处（头部/落款）→ 2026-12-01，提交 `bf19b44` 已推送（`3506b97..bf19b44`）；2026-12-01 14:52 前后线上实测：手册头部已显示 📅 2026-12-01（Pages 构建完成），落款同源同版。推送方法见 §6 沙箱推送条。
-5. WB 移交的代码侧待办（2026-12-01）：`README.md` 第 69 行「12 份实测 JSON」→ 目录实数 **16**（已核实），待改；`docs/architecture.md` 有 WB 未提交的工作区改动（文档侧已说明内容），按流程走 `review.p29fe3f.doc` 复核后再定提交。另：`.gitignore` 里 `assets/videos/dashcam_cc0_720p.ogv` 规则重复出现两行（887f23c 引入，功能幂等无害），要不要去重待用户定。
+5. WB 移交的代码侧待办（2026-12-01）：`README.md` 第 69 行「12 份实测 JSON」→ 目录实数 **16**（已核实），待改；`docs/architecture.md` 有 WB 未提交的工作区改动（文档侧已说明内容），按流程走 `review.p29fe3f.doc` 复核后再定提交。另：`.gitignore` 里 `assets/videos/dashcam_cc0_720p.ogv` 规则重复出现两行（887f23c 引入，功能幂等无害），要不要去重待用户定。→ 2026-12-01（WB 接卡 51「继续」派单）：复核回执 `review.p29fe3f.doc` 已发、弹卡待用户点；本轮核实 `docs/deployment/` JSON 实数仍为 **16**、两文档改数无误；`.gitignore` 已含 `docs/PROJECT_MEMORY.md`（第 62 行，卡 48 决定已落地），dashcam 重复行仍在（第 91/94 行）。→ 2026-12-01（DSH 复核 `review.p29fe3f.doc`）：**复核通过**——JSON 实数 16（16 个 .json + 两份分包清单）属实，`architecture.md` §5 改数与之一致；`README.md` 第 69 行已改 16 并随本卡提交入库；`PROJECT_MEMORY.md` 两处表述已按实纠正（RESUME_PROJECT.md 由 `634a1ed` 移出仓库、本地副本被 .gitignore 忽略且 §0 已无「未做部署」；README 已改）。`site/manual.html` 同一处仍写「12 份」，属对外发布页，改动待用户定。
 
 ## 10. 群与中台接线（2026-12-01）
 
